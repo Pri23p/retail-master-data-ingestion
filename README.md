@@ -124,3 +124,5 @@ npm run demo
 - Error reports are written to the `reports/` folder and summarized in the API response.
 - Ingestion responses now include stage timing data and row stats such as inserted, updated, and failed counts.
 - The service also writes structured JSON logs for completed ingestion runs.
+# retail-master-data-ingestion
+A Node.js and PostgreSQL backend service for CSV-based master data ingestion, validation, lookup normalization, and scalable bulk processing of retail store, user, and mapping records.
