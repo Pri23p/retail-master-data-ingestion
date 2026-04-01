@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: infilect-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: infilect_assignment
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: raju
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d infilect_assignment"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: infilect-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://postgres:raju@db:5432/infilect_assignment
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./reports:/app/reports
+      - ./uploads:/app/uploads
+      - ./data:/app/data:ro
+
+volumes:
+  postgres_data:

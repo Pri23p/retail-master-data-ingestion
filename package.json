@@ -1,0 +1,22 @@
+{
+  "name": "new-folder-(3)",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "ingest:samples": "node src/runSampleIngestion.js",
+    "ingest:500k": "node src/run500kIngestion.js",
+    "demo": "node src/demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Node.js CSV ingestion assignment for Infilect",
+  "dependencies": {
+    "csv-parser": "^3.2.0",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "pg": "^8.20.0",
+    "pg-copy-streams": "^7.0.0"
+  }
+}
